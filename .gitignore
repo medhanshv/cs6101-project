@@ -1,0 +1,5 @@
+data/
+# model outputs live at results/{dataset}/{model}/*.npy, so match any depth
+results/**/*.npy
+__pycache__/
+.ipynb_checkpoints/
