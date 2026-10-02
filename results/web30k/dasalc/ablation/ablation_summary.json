@@ -1,0 +1,159 @@
+{
+  "ensemble": [
+    {
+      "combine": "mean",
+      "extra": false,
+      "k": 5,
+      "key": "ens_da_1.5",
+      "paper_ndcg5": 51.72,
+      "row": "+ens",
+      "test": 0.4994280786343797,
+      "test_full": {
+        "ndcg@1": 0.48503013233551706,
+        "ndcg@10": 0.5042784391814364,
+        "ndcg@10_excl_invalid": 0.5198593816377536,
+        "ndcg@1_excl_invalid": 0.5000163502546625,
+        "ndcg@5": 0.48445949207207434,
+        "ndcg@5_excl_invalid": 0.4994280786343797,
+        "num_invalid_queries": 189,
+        "num_queries": 6306
+      },
+      "vali": 0.49918960736636514
+    }
+  ],
+  "note": "NDCG@5 on Web30K Fold1, invalid (all-zero-label) queries excluded",
+  "rows": [
+    {
+      "delta_test": null,
+      "extra": false,
+      "key": "dnn",
+      "paper_ndcg5": 44.99,
+      "row": "DNN",
+      "test": {
+        "mean": 0.44358422637298806,
+        "n": 1,
+        "std": NaN
+      },
+      "train_subset": {
+        "mean": 0.4495446356368481,
+        "n": 1,
+        "std": NaN
+      },
+      "vali": {
+        "mean": 0.4421543719775469,
+        "n": 1,
+        "std": NaN
+      }
+    },
+    {
+      "delta_test": 0.03060744977021007,
+      "extra": false,
+      "key": "log1p",
+      "paper_ndcg5": 48.22,
+      "row": "+log1p",
+      "test": {
+        "mean": 0.4741916761431981,
+        "n": 1,
+        "std": NaN
+      },
+      "train_subset": {
+        "mean": 0.4842108168938168,
+        "n": 1,
+        "std": NaN
+      },
+      "vali": {
+        "mean": 0.4727508777734242,
+        "n": 1,
+        "std": NaN
+      }
+    },
+    {
+      "delta_test": 0.019350083228776183,
+      "extra": false,
+      "key": "sa",
+      "paper_ndcg5": 50.15,
+      "row": "+SA",
+      "test": {
+        "mean": 0.4935417593719743,
+        "n": 1,
+        "std": NaN
+      },
+      "train_subset": {
+        "mean": 0.5165354239383481,
+        "n": 1,
+        "std": NaN
+      },
+      "vali": {
+        "mean": 0.49233941166377637,
+        "n": 1,
+        "std": NaN
+      }
+    },
+    {
+      "delta_test": 0.0031963024734208423,
+      "extra": false,
+      "key": "lc",
+      "paper_ndcg5": 50.49,
+      "row": "+LC",
+      "test": {
+        "mean": 0.49673806184539515,
+        "n": 1,
+        "std": NaN
+      },
+      "train_subset": {
+        "mean": 0.5320938684119201,
+        "n": 1,
+        "std": NaN
+      },
+      "vali": {
+        "mean": 0.494105622337298,
+        "n": 1,
+        "std": NaN
+      }
+    },
+    {
+      "delta_test": -0.003993265484870001,
+      "extra": false,
+      "key": "da_1.5",
+      "paper_ndcg5": 50.92,
+      "row": "+DA",
+      "test": {
+        "mean": 0.49274479636052515,
+        "n": 5,
+        "std": 0.00567470375271521
+      },
+      "train_subset": {
+        "mean": 0.5187434198544013,
+        "n": 5,
+        "std": 0.010503604364653026
+      },
+      "vali": {
+        "mean": 0.49398659453383864,
+        "n": 5,
+        "std": 0.0049501890693661775
+      }
+    },
+    {
+      "delta_test": null,
+      "extra": true,
+      "key": "dnn_raw",
+      "paper_ndcg5": null,
+      "row": "DNN raw (no log1p, no input BN)",
+      "test": {
+        "mean": 0.2580466975666703,
+        "n": 1,
+        "std": NaN
+      },
+      "train_subset": {
+        "mean": 0.257749135663089,
+        "n": 1,
+        "std": NaN
+      },
+      "vali": {
+        "mean": 0.2622089895420538,
+        "n": 1,
+        "std": NaN
+      }
+    }
+  ]
+}
