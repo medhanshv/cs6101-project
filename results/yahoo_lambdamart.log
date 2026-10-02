@@ -1,0 +1,61 @@
+
+yahoo: ours (paper Table 1)
+split              #queries                      #docs  all-zero queries
+train       19,944 (19,944)          473,134 (473,134)             3.9%
+vali          2,994 (2,994)            71,083 (71,083)             3.9%
+test          6,983 (6,983)          165,660 (165,660)             3.6%
+
+num_leaves=200 learning_rate=0.01: trained 1000 rounds in 217s
+  num_iterations=300: vali NDCG@5 = 0.7334
+  num_iterations=500: vali NDCG@5 = 0.7388
+  num_iterations=1000: vali NDCG@5 = 0.7452
+num_leaves=200 learning_rate=0.05: trained 1000 rounds in 148s
+  num_iterations=300: vali NDCG@5 = 0.7435
+  num_iterations=500: vali NDCG@5 = 0.7464
+  num_iterations=1000: vali NDCG@5 = 0.7493
+num_leaves=200 learning_rate=0.1: trained 1000 rounds in 137s
+  num_iterations=300: vali NDCG@5 = 0.7443
+  num_iterations=500: vali NDCG@5 = 0.7436
+  num_iterations=1000: vali NDCG@5 = 0.7448
+num_leaves=200 learning_rate=0.5: trained 1000 rounds in 130s
+  num_iterations=300: vali NDCG@5 = 0.7102
+  num_iterations=500: vali NDCG@5 = 0.7113
+  num_iterations=1000: vali NDCG@5 = 0.7194
+num_leaves=500 learning_rate=0.01: trained 1000 rounds in 331s
+  num_iterations=300: vali NDCG@5 = 0.7386
+  num_iterations=500: vali NDCG@5 = 0.7428
+  num_iterations=1000: vali NDCG@5 = 0.7503
+num_leaves=500 learning_rate=0.05: trained 1000 rounds in 254s
+  num_iterations=300: vali NDCG@5 = 0.7458
+  num_iterations=500: vali NDCG@5 = 0.7489
+  num_iterations=1000: vali NDCG@5 = 0.7513
+num_leaves=500 learning_rate=0.1: trained 1000 rounds in 246s
+  num_iterations=300: vali NDCG@5 = 0.7442
+  num_iterations=500: vali NDCG@5 = 0.7456
+  num_iterations=1000: vali NDCG@5 = 0.7506
+num_leaves=500 learning_rate=0.5: trained 1000 rounds in 243s
+  num_iterations=300: vali NDCG@5 = 0.7151
+  num_iterations=500: vali NDCG@5 = 0.7210
+  num_iterations=1000: vali NDCG@5 = 0.7226
+num_leaves=1000 learning_rate=0.01: trained 1000 rounds in 476s
+  num_iterations=300: vali NDCG@5 = 0.7422
+  num_iterations=500: vali NDCG@5 = 0.7453
+  num_iterations=1000: vali NDCG@5 = 0.7529
+num_leaves=1000 learning_rate=0.05: trained 1000 rounds in 412s
+  num_iterations=300: vali NDCG@5 = 0.7492
+  num_iterations=500: vali NDCG@5 = 0.7507
+  num_iterations=1000: vali NDCG@5 = 0.7523
+num_leaves=1000 learning_rate=0.1: trained 1000 rounds in 400s
+  num_iterations=300: vali NDCG@5 = 0.7443
+  num_iterations=500: vali NDCG@5 = 0.7496
+  num_iterations=1000: vali NDCG@5 = 0.7500
+num_leaves=1000 learning_rate=0.5: trained 1000 rounds in 410s
+  num_iterations=300: vali NDCG@5 = 0.7220
+  num_iterations=500: vali NDCG@5 = 0.7228
+  num_iterations=1000: vali NDCG@5 = 0.7205
+
+best config (by vali NDCG@5): {'num_leaves': 1000, 'learning_rate': 0.01, 'num_iterations': 1000}
+  test, zero_query=one : ndcg@1=0.7367  ndcg@5=0.7606  ndcg@10=0.8009
+  test, zero_query=zero: ndcg@1=0.7011  ndcg@5=0.7250  ndcg@10=0.7653
+  test, zero_query=skip: ndcg@1=0.7270  ndcg@5=0.7517  ndcg@10=0.7935
+saved results to C:\IITB\Courses\Sem 5\CS6101\project\ltr-project\results\yahoo\lambdamart

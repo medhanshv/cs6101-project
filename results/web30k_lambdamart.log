@@ -1,0 +1,30 @@
+parsing data/web30k/Fold1/train.txt ...
+parsing data/web30k/Fold1/vali.txt ...
+parsing data/web30k/Fold1/test.txt ...
+
+web30k: ours (paper Table 1)
+split              #queries                      #docs  all-zero queries
+train       18,919 (18,919)      2,270,296 (2,270,296)             3.2%
+vali          6,306 (6,306)          747,218 (747,218)             3.0%
+test          6,306 (6,306)          753,611 (753,611)             3.0%
+
+num_leaves=200 learning_rate=0.01: trained 1000 rounds in 751s
+  num_iterations=300: vali NDCG@5 = 0.4858
+  num_iterations=500: vali NDCG@5 = 0.4947
+  num_iterations=1000: vali NDCG@5 = 0.5027
+num_leaves=200 learning_rate=0.05: trained 1000 rounds in 962s
+  num_iterations=300: vali NDCG@5 = 0.5052
+  num_iterations=500: vali NDCG@5 = 0.5069
+  num_iterations=1000: vali NDCG@5 = 0.5076
+num_leaves=200 learning_rate=0.1: trained 1000 rounds in 296s
+  num_iterations=300: vali NDCG@5 = 0.5021
+  num_iterations=500: vali NDCG@5 = 0.5020
+  num_iterations=1000: vali NDCG@5 = 0.4991
+num_leaves=200 learning_rate=0.5: trained 1000 rounds in 1061s
+  num_iterations=300: vali NDCG@5 = 0.4473
+  num_iterations=500: vali NDCG@5 = 0.4396
+  num_iterations=1000: vali NDCG@5 = 0.4306
+num_leaves=500 learning_rate=0.01: trained 1000 rounds in 1199s
+  num_iterations=300: vali NDCG@5 = 0.4902
+  num_iterations=500: vali NDCG@5 = 0.4975
+  num_iterations=1000: vali NDCG@5 = 0.5064

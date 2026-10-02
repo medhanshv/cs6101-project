@@ -3,3 +3,5 @@ data/
 results/**/*.npy
 __pycache__/
 .ipynb_checkpoints/
+# saved lightgbm models get big (yahoo one is 112 MB, github limit is 100 MB)
+results/**/model.txt

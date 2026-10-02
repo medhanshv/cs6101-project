@@ -1,0 +1,58 @@
+{
+  "best_config": {
+    "num_leaves": 1000,
+    "learning_rate": 0.01,
+    "num_iterations": 1000
+  },
+  "selected_by": "vali ndcg@5, zero_query='one'",
+  "metrics": {
+    "vali": {
+      "one": {
+        "ndcg@1": 0.7288768012214906,
+        "ndcg@5": 0.7529097162970696,
+        "ndcg@10": 0.7945814798661684
+      },
+      "zero": {
+        "ndcg@1": 0.68946464357286,
+        "ndcg@5": 0.713497558648439,
+        "ndcg@10": 0.7551693222175379
+      },
+      "skip": {
+        "ndcg@1": 0.717752831313332,
+        "ndcg@5": 0.7427717978419424,
+        "ndcg@10": 0.7861533208342518
+      }
+    },
+    "test": {
+      "one": {
+        "ndcg@1": 0.7366570514787614,
+        "ndcg@5": 0.7605535551266099,
+        "ndcg@10": 0.8008646249652205
+      },
+      "zero": {
+        "ndcg@1": 0.7011422297688945,
+        "ndcg@5": 0.7250387334167431,
+        "ndcg@10": 0.7653498032553536
+      },
+      "skip": {
+        "ndcg@1": 0.7269600876727825,
+        "ndcg@5": 0.7517365219672038,
+        "ndcg@10": 0.7935319489431528
+      }
+    }
+  },
+  "params": {
+    "objective": "lambdarank",
+    "metric": "ndcg",
+    "eval_at": [
+      1,
+      5,
+      10
+    ],
+    "deterministic": true,
+    "force_row_wise": true,
+    "seed": 42,
+    "verbosity": -1
+  },
+  "lightgbm_version": "4.6.0"
+}

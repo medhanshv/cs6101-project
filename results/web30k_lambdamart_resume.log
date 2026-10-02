@@ -1,0 +1,46 @@
+
+web30k: ours (paper Table 1)
+split              #queries                      #docs  all-zero queries
+train       18,919 (18,919)      2,270,296 (2,270,296)             3.2%
+vali          6,306 (6,306)          747,218 (747,218)             3.0%
+test          6,306 (6,306)          753,611 (753,611)             3.0%
+
+num_leaves=200 learning_rate=0.01: already in grid.csv, skipping
+num_leaves=200 learning_rate=0.05: already in grid.csv, skipping
+num_leaves=200 learning_rate=0.1: already in grid.csv, skipping
+num_leaves=200 learning_rate=0.5: already in grid.csv, skipping
+num_leaves=500 learning_rate=0.01: already in grid.csv, skipping
+num_leaves=500 learning_rate=0.05: trained 1000 rounds in 213s
+  num_iterations=300: vali NDCG@5 = 0.5074
+  num_iterations=500: vali NDCG@5 = 0.5077
+  num_iterations=1000: vali NDCG@5 = 0.5074
+num_leaves=500 learning_rate=0.1: trained 1000 rounds in 197s
+  num_iterations=300: vali NDCG@5 = 0.5021
+  num_iterations=500: vali NDCG@5 = 0.5002
+  num_iterations=1000: vali NDCG@5 = 0.4959
+num_leaves=500 learning_rate=0.5: trained 1000 rounds in 186s
+  num_iterations=300: vali NDCG@5 = 0.4369
+  num_iterations=500: vali NDCG@5 = 0.4328
+  num_iterations=1000: vali NDCG@5 = 0.4371
+num_leaves=1000 learning_rate=0.01: trained 1000 rounds in 412s
+  num_iterations=300: vali NDCG@5 = 0.4927
+  num_iterations=500: vali NDCG@5 = 0.5014
+  num_iterations=1000: vali NDCG@5 = 0.5090
+num_leaves=1000 learning_rate=0.05: trained 1000 rounds in 315s
+  num_iterations=300: vali NDCG@5 = 0.5071
+  num_iterations=500: vali NDCG@5 = 0.5081
+  num_iterations=1000: vali NDCG@5 = 0.5070
+num_leaves=1000 learning_rate=0.1: trained 1000 rounds in 293s
+  num_iterations=300: vali NDCG@5 = 0.4995
+  num_iterations=500: vali NDCG@5 = 0.4966
+  num_iterations=1000: vali NDCG@5 = 0.4953
+num_leaves=1000 learning_rate=0.5: trained 1000 rounds in 288s
+  num_iterations=300: vali NDCG@5 = 0.4299
+  num_iterations=500: vali NDCG@5 = 0.4352
+  num_iterations=1000: vali NDCG@5 = 0.4117
+
+best config (by vali NDCG@5): {'num_leaves': 1000, 'learning_rate': 0.01, 'num_iterations': 1000}
+  test, zero_query=one : ndcg@1=0.5269  ndcg@5=0.5150  ndcg@10=0.5318
+  test, zero_query=zero: ndcg@1=0.4969  ndcg@5=0.4850  ndcg@10=0.5018
+  test, zero_query=skip: ndcg@1=0.5122  ndcg@5=0.5000  ndcg@10=0.5173
+saved results to C:\IITB\Courses\Sem 5\CS6101\project\ltr-project\results\web30k\lambdamart
