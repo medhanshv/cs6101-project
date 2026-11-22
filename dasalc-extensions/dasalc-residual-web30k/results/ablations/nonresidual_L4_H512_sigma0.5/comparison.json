@@ -1,0 +1,24 @@
+{
+  "configuration": {
+    "hidden": 512,
+    "layers": 4,
+    "sigma": 0.5
+  },
+  "delta_residual_minus_nonresidual": 0.0040441254199538035,
+  "metric": "ndcg@5_excl_invalid",
+  "nonresidual": {
+    "best_epoch": 76,
+    "best_step": 11248,
+    "num_parameters": 1514861,
+    "result_path": "/home/ajitvr/24b1066/ltr/dasalc-extensions/dasalc-residual/results/ablations/nonresidual_L4_H512_sigma0.5/result.json",
+    "run_id": "nonresidual_L4_H512_sigma0.5",
+    "validation_ndcg5": 0.4959504002336647
+  },
+  "residual": {
+    "best_epoch": 98,
+    "best_step": 14504,
+    "num_parameters": 1585005,
+    "run_id": "residual_L4_H512_sigma0.5",
+    "validation_ndcg5": 0.4999945256536185
+  }
+}

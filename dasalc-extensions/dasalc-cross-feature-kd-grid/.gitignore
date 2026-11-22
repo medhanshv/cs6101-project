@@ -1,0 +1,7 @@
+teacher.pt
+/cache/
+/logs/
+/checkpoints/
+/results/
+__pycache__/
+.pytest_cache/

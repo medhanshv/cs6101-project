@@ -1,0 +1,4 @@
+usage: run_experiments.py [-h] [--data-dir DATA_DIR]
+                          [--experiment {baseline,global,query,both}]
+                          [--device DEVICE | --parallel]
+run_experiments.py: error: CUDA device cuda:1 is unavailable.

@@ -1,0 +1,168 @@
+Job ID: 408650
+Node: cn40-l40.prajna.iitb.ac.in
+Start: Sun Nov 22 00:35:30 IST 2026
+Dataset: ../../data/yahoo
+Sun Nov 22 00:35:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.86.15              Driver Version: 570.86.15      CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    Off |   00000000:2C:00.0 Off |                    0 |
+| N/A   31C    P0             83W /  350W |       1MiB /  46068MiB |      2%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA L40S                    Off |   00000000:40:00.0 Off |                    0 |
+| N/A   33C    P0             82W /  350W |       1MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[cache] Parsing /home/ajitvr/24b1066/ltr/data/yahoo/set1.train.txt
+[cache] Transforming train with global percentiles
+[cache] Fitting global percentiles on the complete training split
+[cache] Transforming train with query percentiles
+[cache] Parsing /home/ajitvr/24b1066/ltr/data/yahoo/set1.valid.txt
+[cache] Transforming vali with global percentiles
+[cache] Transforming vali with query percentiles
+[launcher] Training Log1p + Query on cuda:1
+[launcher] Training Log1p + Global on cuda:0
+[train] 1,763,597 parameters, 19,944 training queries, 2,994 validation queries, 156 steps/epoch
+[train] 1,763,597 parameters, 19,944 training queries, 2,994 validation queries, 156 steps/epoch
+[epoch 001 step 00156] loss=3.56998 vali@5=0.683052 train_subset@5=0.701902 (29.0s)
+[epoch 002 step 00312] loss=3.36966 vali@5=0.693329 train_subset@5=0.714993 (5.1s)
+[epoch 003 step 00468] loss=3.35905 vali@5=0.701185 train_subset@5=0.723940 (5.0s)
+[epoch 004 step 00624] loss=3.35771 vali@5=0.702347 train_subset@5=0.727577 (5.3s)
+[epoch 005 step 00780] loss=3.35646 vali@5=0.706061 train_subset@5=0.732582 (5.0s)
+[epoch 006 step 00936] loss=3.35461 vali@5=0.708256 train_subset@5=0.732701 (5.1s)
+[epoch 007 step 01092] loss=3.35382 vali@5=0.710608 train_subset@5=0.734011 (5.1s)
+[epoch 008 step 01248] loss=3.35222 vali@5=0.710379 train_subset@5=0.736615 (5.0s)
+[epoch 009 step 01404] loss=3.35247 vali@5=0.713468 train_subset@5=0.737494 (4.9s)
+[epoch 010 step 01560] loss=3.35079 vali@5=0.712834 train_subset@5=0.738669 (5.2s)
+[epoch 011 step 01716] loss=3.35064 vali@5=0.713287 train_subset@5=0.741472 (5.5s)
+[epoch 012 step 01872] loss=3.34934 vali@5=0.713459 train_subset@5=0.744026 (5.0s)
+[epoch 013 step 02028] loss=3.34873 vali@5=0.714977 train_subset@5=0.744057 (5.0s)
+[epoch 014 step 02184] loss=3.34867 vali@5=0.714445 train_subset@5=0.745194 (5.2s)
+[epoch 015 step 02340] loss=3.34835 vali@5=0.714004 train_subset@5=0.741987 (5.1s)
+[epoch 016 step 02496] loss=3.34596 vali@5=0.718147 train_subset@5=0.747826 (5.2s)
+[epoch 017 step 02652] loss=3.34584 vali@5=0.717313 train_subset@5=0.745609 (5.0s)
+[epoch 018 step 02808] loss=3.34546 vali@5=0.717963 train_subset@5=0.749338 (5.0s)
+[epoch 019 step 02964] loss=3.34525 vali@5=0.720630 train_subset@5=0.749618 (5.5s)
+[epoch 020 step 03120] loss=3.34411 vali@5=0.720655 train_subset@5=0.752434 (5.1s)
+[epoch 021 step 03276] loss=3.34388 vali@5=0.719629 train_subset@5=0.751401 (5.0s)
+[epoch 022 step 03432] loss=3.34303 vali@5=0.720247 train_subset@5=0.754548 (5.0s)
+[epoch 023 step 03588] loss=3.34224 vali@5=0.721314 train_subset@5=0.757014 (5.3s)
+[epoch 024 step 03744] loss=3.34122 vali@5=0.719453 train_subset@5=0.755837 (5.6s)
+[epoch 025 step 03900] loss=3.34225 vali@5=0.721335 train_subset@5=0.759960 (5.0s)
+[epoch 026 step 04056] loss=3.34094 vali@5=0.720667 train_subset@5=0.760987 (5.0s)
+[epoch 027 step 04212] loss=3.34038 vali@5=0.722911 train_subset@5=0.762164 (5.2s)
+[epoch 028 step 04368] loss=3.33878 vali@5=0.718985 train_subset@5=0.763717 (5.6s)
+[epoch 029 step 04524] loss=3.33857 vali@5=0.720000 train_subset@5=0.764284 (5.1s)
+[epoch 030 step 04680] loss=3.33803 vali@5=0.720953 train_subset@5=0.766155 (4.9s)
+[epoch 031 step 04836] loss=3.33799 vali@5=0.722526 train_subset@5=0.769335 (5.2s)
+[epoch 032 step 04992] loss=3.33734 vali@5=0.721073 train_subset@5=0.768732 (5.1s)
+[epoch 033 step 05148] loss=3.33665 vali@5=0.723402 train_subset@5=0.771452 (5.2s)
+[epoch 034 step 05304] loss=3.33582 vali@5=0.720693 train_subset@5=0.770722 (5.1s)
+[epoch 035 step 05460] loss=3.33579 vali@5=0.724133 train_subset@5=0.774896 (5.1s)
+[epoch 036 step 05616] loss=3.33548 vali@5=0.722652 train_subset@5=0.774616 (5.1s)
+[epoch 037 step 05772] loss=3.33410 vali@5=0.720932 train_subset@5=0.772477 (5.1s)
+[epoch 038 step 05928] loss=3.33338 vali@5=0.724011 train_subset@5=0.779162 (5.2s)
+[epoch 039 step 06084] loss=3.33251 vali@5=0.721401 train_subset@5=0.776612 (5.0s)
+[epoch 001 step 00156] loss=3.56355 vali@5=0.685257 train_subset@5=0.700931 (226.0s)
+[epoch 040 step 06240] loss=3.33197 vali@5=0.722833 train_subset@5=0.781500 (5.0s)
+[epoch 041 step 06396] loss=3.33170 vali@5=0.724988 train_subset@5=0.781514 (5.1s)
+[epoch 042 step 06552] loss=3.33101 vali@5=0.722002 train_subset@5=0.780883 (5.1s)
+[epoch 043 step 06708] loss=3.33104 vali@5=0.722084 train_subset@5=0.786368 (5.5s)
+[epoch 044 step 06864] loss=3.32945 vali@5=0.724150 train_subset@5=0.787266 (5.5s)
+[epoch 002 step 00312] loss=3.37155 vali@5=0.695241 train_subset@5=0.712077 (28.6s)
+[epoch 045 step 07020] loss=3.32868 vali@5=0.721118 train_subset@5=0.789397 (5.5s)
+[epoch 003 step 00468] loss=3.36036 vali@5=0.703334 train_subset@5=0.718932 (6.2s)
+[epoch 046 step 07176] loss=3.32849 vali@5=0.714727 train_subset@5=0.784861 (5.6s)
+[epoch 004 step 00624] loss=3.35879 vali@5=0.705640 train_subset@5=0.726009 (7.8s)
+[epoch 047 step 07332] loss=3.32858 vali@5=0.723105 train_subset@5=0.794840 (7.5s)
+[epoch 005 step 00780] loss=3.35762 vali@5=0.706849 train_subset@5=0.727366 (5.8s)
+[epoch 048 step 07488] loss=3.32676 vali@5=0.723662 train_subset@5=0.791724 (5.4s)
+[epoch 049 step 07644] loss=3.32685 vali@5=0.719976 train_subset@5=0.791877 (5.4s)
+[epoch 006 step 00936] loss=3.35605 vali@5=0.709496 train_subset@5=0.731461 (5.9s)
+[epoch 050 step 07800] loss=3.32541 vali@5=0.722261 train_subset@5=0.793766 (5.2s)
+[epoch 007 step 01092] loss=3.35536 vali@5=0.711864 train_subset@5=0.731395 (5.4s)
+[epoch 051 step 07956] loss=3.32487 vali@5=0.724215 train_subset@5=0.798574 (5.4s)
+[epoch 008 step 01248] loss=3.35379 vali@5=0.712673 train_subset@5=0.733729 (5.7s)
+[epoch 009 step 01404] loss=3.35424 vali@5=0.712910 train_subset@5=0.734302 (11.4s)
+[epoch 010 step 01560] loss=3.35280 vali@5=0.713240 train_subset@5=0.736810 (10.9s)
+[epoch 011 step 01716] loss=3.35267 vali@5=0.713459 train_subset@5=0.737259 (12.5s)
+[epoch 012 step 01872] loss=3.35145 vali@5=0.715268 train_subset@5=0.738146 (5.5s)
+[epoch 013 step 02028] loss=3.35125 vali@5=0.717596 train_subset@5=0.741557 (13.7s)
+[epoch 014 step 02184] loss=3.35110 vali@5=0.716780 train_subset@5=0.740566 (18.5s)
+[epoch 015 step 02340] loss=3.35119 vali@5=0.719258 train_subset@5=0.743250 (5.3s)
+[epoch 016 step 02496] loss=3.34885 vali@5=0.720433 train_subset@5=0.745218 (5.8s)
+[epoch 017 step 02652] loss=3.34894 vali@5=0.720741 train_subset@5=0.745082 (5.8s)
+[epoch 018 step 02808] loss=3.34853 vali@5=0.723013 train_subset@5=0.745532 (5.8s)
+[epoch 019 step 02964] loss=3.34799 vali@5=0.723319 train_subset@5=0.747669 (5.5s)
+[epoch 020 step 03120] loss=3.34719 vali@5=0.723660 train_subset@5=0.747888 (5.3s)
+[epoch 021 step 03276] loss=3.34715 vali@5=0.722889 train_subset@5=0.751650 (5.3s)
+[epoch 022 step 03432] loss=3.34654 vali@5=0.721701 train_subset@5=0.750566 (5.4s)
+[epoch 023 step 03588] loss=3.34543 vali@5=0.722596 train_subset@5=0.753003 (5.3s)
+[epoch 024 step 03744] loss=3.34460 vali@5=0.725084 train_subset@5=0.752625 (42.0s)
+[epoch 025 step 03900] loss=3.34564 vali@5=0.722884 train_subset@5=0.755803 (43.3s)
+[epoch 026 step 04056] loss=3.34435 vali@5=0.724219 train_subset@5=0.756586 (45.4s)
+[epoch 027 step 04212] loss=3.34408 vali@5=0.723452 train_subset@5=0.756791 (42.6s)
+[epoch 028 step 04368] loss=3.34285 vali@5=0.724428 train_subset@5=0.758420 (6.1s)
+[epoch 029 step 04524] loss=3.34265 vali@5=0.724714 train_subset@5=0.757790 (14.5s)
+[epoch 030 step 04680] loss=3.34180 vali@5=0.725841 train_subset@5=0.761369 (32.6s)
+[epoch 031 step 04836] loss=3.34225 vali@5=0.726980 train_subset@5=0.761897 (13.0s)
+[epoch 032 step 04992] loss=3.34179 vali@5=0.726669 train_subset@5=0.764820 (32.3s)
+[epoch 033 step 05148] loss=3.34098 vali@5=0.725391 train_subset@5=0.763569 (16.9s)
+[epoch 034 step 05304] loss=3.34024 vali@5=0.726696 train_subset@5=0.762746 (70.7s)
+[epoch 035 step 05460] loss=3.34034 vali@5=0.728401 train_subset@5=0.765038 (5.3s)
+[epoch 036 step 05616] loss=3.34015 vali@5=0.724295 train_subset@5=0.765751 (29.6s)
+[epoch 037 step 05772] loss=3.33891 vali@5=0.726895 train_subset@5=0.768041 (39.2s)
+[epoch 038 step 05928] loss=3.33884 vali@5=0.724055 train_subset@5=0.767584 (5.1s)
+[epoch 039 step 06084] loss=3.33784 vali@5=0.726622 train_subset@5=0.771268 (101.3s)
+[epoch 040 step 06240] loss=3.33741 vali@5=0.728062 train_subset@5=0.770980 (16.8s)
+[epoch 041 step 06396] loss=3.33698 vali@5=0.726436 train_subset@5=0.774066 (5.6s)
+[epoch 042 step 06552] loss=3.33598 vali@5=0.725868 train_subset@5=0.775924 (8.1s)
+[epoch 043 step 06708] loss=3.33681 vali@5=0.729066 train_subset@5=0.774285 (13.9s)
+[epoch 044 step 06864] loss=3.33520 vali@5=0.724599 train_subset@5=0.771064 (12.4s)
+[epoch 045 step 07020] loss=3.33440 vali@5=0.726791 train_subset@5=0.777540 (6.8s)
+[epoch 046 step 07176] loss=3.33442 vali@5=0.727384 train_subset@5=0.779272 (5.9s)
+[epoch 047 step 07332] loss=3.33467 vali@5=0.726471 train_subset@5=0.778517 (5.6s)
+[epoch 048 step 07488] loss=3.33266 vali@5=0.727671 train_subset@5=0.779662 (5.5s)
+[epoch 049 step 07644] loss=3.33348 vali@5=0.727220 train_subset@5=0.780665 (5.5s)
+[epoch 050 step 07800] loss=3.33216 vali@5=0.728244 train_subset@5=0.780541 (5.4s)
+[epoch 051 step 07956] loss=3.33169 vali@5=0.727774 train_subset@5=0.783488 (5.5s)
+[epoch 052 step 08112] loss=3.33171 vali@5=0.725060 train_subset@5=0.783175 (5.4s)
+[epoch 053 step 08268] loss=3.33234 vali@5=0.726280 train_subset@5=0.786955 (5.6s)
+[result] best epoch 41, validation NDCG@5 0.724988
+[result] best epoch 43, validation NDCG@5 0.729066
+[selection] global by validation NDCG@5 0.729066
+[cache] Parsing /home/ajitvr/24b1066/ltr/data/yahoo/set1.test.txt
+[cache] Transforming test with global percentiles
+[test] global: {'num_queries': 6983, 'num_invalid_queries': 248, 'ndcg@1': 0.6797146830373296, 'ndcg@1_excl_invalid': 0.704743523630241, 'ndcg@5': 0.7077224080053524, 'ndcg@5_excl_invalid': 0.7337825649742206, 'ndcg@10': 0.7511412186091189, 'ndcg@10_excl_invalid': 0.7788001677130626}
+# Yahoo Learning to Rank Challenge Set 1
+
+Reported NDCG excludes all-zero relevance queries. JSON contains both conventions.
+
+## Validation
+
+| Model | NDCG@1 | NDCG@5 | NDCG@10 | Δ NDCG@5 vs. log1p | Parameters | Training (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Signed log1p | Optional | — | — | — | — | — |
+| Log1p + Global | 0.701649 | 0.729066 | 0.775799 | — | 1,763,597 | 1062.2 |
+| Log1p + Query | 0.694947 | 0.724988 | 0.772228 | — | 1,763,597 | 290.8 |
+
+## Test
+
+| Model | NDCG@1 | NDCG@5 | NDCG@10 |
+|---|---:|---:|---:|
+| Log1p + Global | 0.704744 | 0.733783 | 0.778800 |
+Comparison: /home/ajitvr/24b1066/ltr/dasalc-extensions/dasalc_yahoo_percentile/results/comparison.md
+Finished: Sun Nov 22 00:59:40 IST 2026

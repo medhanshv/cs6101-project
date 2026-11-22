@@ -1,0 +1,32 @@
+[
+  {
+    "config": "L5_H1024_sigma0.5",
+    "hidden": 1024,
+    "layers": 5,
+    "sigma": 0.5
+  },
+  {
+    "config": "L4_H512_sigma1.0",
+    "hidden": 512,
+    "layers": 4,
+    "sigma": 1.0
+  },
+  {
+    "config": "L6_H512_sigma1.0",
+    "hidden": 512,
+    "layers": 6,
+    "sigma": 1.0
+  },
+  {
+    "config": "L6_H1024_sigma0.5",
+    "hidden": 1024,
+    "layers": 6,
+    "sigma": 0.5
+  },
+  {
+    "config": "L4_H1024_sigma1.0",
+    "hidden": 1024,
+    "layers": 4,
+    "sigma": 1.0
+  }
+]

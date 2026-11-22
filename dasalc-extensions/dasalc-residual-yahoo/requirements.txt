@@ -1,0 +1,5 @@
+# Already installed in ltr/.venv-prajna in most cluster setups.
+torch
+numpy
+scikit-learn
+matplotlib

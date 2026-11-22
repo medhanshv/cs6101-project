@@ -1,0 +1,6 @@
+{
+  "config": "L6_H512_sigma1.0",
+  "hidden": 512,
+  "layers": 6,
+  "sigma": 1.0
+}

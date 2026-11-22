@@ -1,0 +1,24 @@
+{
+  "completed": 4,
+  "failed": 0,
+  "pending": 0,
+  "runs": [
+    {
+      "run_id": "nonresidual_L6_H512_sigma1.0_seed0",
+      "status": "completed"
+    },
+    {
+      "run_id": "nonresidual_L6_H512_sigma1.0_seed1",
+      "status": "completed"
+    },
+    {
+      "run_id": "nonresidual_L6_H512_sigma1.0_seed2",
+      "status": "completed"
+    },
+    {
+      "run_id": "nonresidual_L6_H512_sigma1.0_seed3",
+      "status": "completed"
+    }
+  ],
+  "stage": "stage3_matched_nonresidual"
+}
