@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""OPTIONAL synthetic smoke checks. Not run automatically or by the author.
+"""Synthetic smoke checks for ResidualDASALC.
 
-Run manually: ../../.venv-prajna/bin/python verify.py
+Run manually: python verify.py
 Tests all depths/widths/sigmas, first learned shortcut and remaining identity
 shortcuts, output shape and masked values, finite gradients, parameter counts.
 """

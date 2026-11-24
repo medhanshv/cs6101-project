@@ -1,7 +1,4 @@
-"""Standalone Web30K Fold 1 data loader; reuses ltr/data/cache when present.
-
-No runtime imports from the original LTR project.
-"""
+"""Standalone Web30K Fold 1 data loader; reuses data/cache when present."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,7 +7,7 @@ import torch
 from sklearn.datasets import load_svmlight_file
 from torch.utils.data import DataLoader, Dataset
 
-# ltr/dasalc-extensions/dasalc-residual/data.py -> ltr/data
+# dasalc-extensions/dasalc-residual-web30k/data.py -> data/
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 N_FEATURES = 136
 SPLITS = ("train", "vali", "test")

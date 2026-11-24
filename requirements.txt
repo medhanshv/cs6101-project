@@ -3,6 +3,7 @@ numpy
 scipy
 pandas
 scikit-learn
+torch
+matplotlib
 pytest
 jupyter
-# torch   # for DASALC (teammate)

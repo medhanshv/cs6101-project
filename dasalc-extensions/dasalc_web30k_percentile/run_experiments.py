@@ -20,7 +20,7 @@ from evaluate import evaluate
 from features import RAW_FEATURES
 from train import load_checkpoint, setup_run, train
 
-DEFAULT_FOLD = ROOT.parent / "data" / "web30k" / "Fold1"
+DEFAULT_FOLD = ROOT.parents[1] / "data" / "web30k" / "Fold1"
 
 
 class Tee:

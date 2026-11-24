@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "data" / "cache"
 SPLITS = ("train", "vali", "test")
 
-# paths are relative to ltr-project/, change them if your unzipped folders look different
+# paths are relative to the repo root; change them if your unzipped folders look different
 DATASETS = {
     "web30k": {
         "n_features": 136,

@@ -1,4 +1,4 @@
-"""FP32, FULL-query-list NDCG@1/5/10, following the supplied trainer.
+"""FP32, FULL-query-list NDCG@1/5/10, matching the baseline DASALC trainer.
 
 All-zero-relevance queries are 0 in 'ndcg@k' and excluded in
 'ndcg@k_excl_invalid' (the primary selection metric).

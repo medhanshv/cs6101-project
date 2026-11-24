@@ -26,7 +26,7 @@ LAYERS = (2, 3, 4, 5, 6)
 HIDDEN = (512, 1024)
 SIGMAS = (0.5, 1.0)
 BASELINE = {
-    "source": "supplied reference metrics; optionally override using original search_results.json",
+    "source": "archived baseline reference; optionally override using original search_results.json",
     "num_dnn_layers": 2,
     "hidden_layer_size": 512,
     "noise_sigma": 0.5,

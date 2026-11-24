@@ -7,7 +7,7 @@ Stage 2: best residual configuration without pointwise shortcuts x same seeds.
 Stage 3: report means, sample SD, paired seed differences (no test leakage).
 
 Put this file beside model.py, train.py, data.py and run_multi_gpu.py in
-ltr/dasalc-extensions/dasalc-residual/. The original 20-run search is untouched.
+dasalc-extensions/dasalc-residual-web30k/. The original 20-run search is untouched.
 """
 from __future__ import annotations
 
@@ -322,7 +322,7 @@ def report_comparison(winner, a):
 
 
 def check_architecture(a):
-    # Check that supplied train.py really forwards the pointwise flag to model.py.
+    # Check that train.py forwards the pointwise_residual flag to model.py.
     import inspect
     from train import TrainConfig, build_model, count_parameters
     from model import ResidualDASALC

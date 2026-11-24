@@ -1,6 +1,6 @@
 """Train ONE Yahoo Set 1 DASALC config, leaving TEST completely untouched.
 
-Matches the uploaded run_dasalc.py training recipe except:
+Matches the root run_dasalc.py training recipe except:
 * residual pointwise blocks;
 * configured patience (default 20);
 * checkpoint selected explicitly by validation NDCG@5 excl. invalid;
@@ -108,7 +108,7 @@ def build_model(cfg: TrainConfig) -> ResidualDASALC:
 
 def softmax_ranking_loss(scores: torch.Tensor, labels: torch.Tensor,
                          mask: torch.Tensor) -> torch.Tensor:
-    """TF-Ranking SoftmaxLoss / Reduction.MEAN, as in supplied trainer."""
+    """TF-Ranking SoftmaxLoss / Reduction.MEAN, matching the baseline DASALC trainer."""
     logits = scores.float().masked_fill(~mask, -1e9)
     labels = labels.float() * mask
     per_list = -(labels * F.log_softmax(logits, dim=1)).sum(dim=1)
@@ -150,7 +150,7 @@ def train_one_config(cfg: TrainConfig, splits: dict, device: torch.device,
     try:
         set_seed(cfg.seed)
         if device.type == "cuda":
-            # Match supplied FP32 PyTorch trainer (TF32 matmul enabled).
+            # Match baseline DASALC FP32 trainer (TF32 matmul enabled).
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.allow_tf32 = True
 

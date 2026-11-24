@@ -1,10 +1,16 @@
 data/
 # model outputs live at results/{dataset}/{model}/*.npy, so match any depth
 results/**/*.npy
-__pycache__/
-.ipynb_checkpoints/
 # saved lightgbm models get big (yahoo one is 112 MB, github limit is 100 MB)
-results/**/mo
+results/**/model.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+checkpoints/
+*.pt
 *.pbs
 *.slurm
 *.log

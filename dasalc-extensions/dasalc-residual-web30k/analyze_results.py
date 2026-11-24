@@ -16,7 +16,7 @@ from io_utils import read_json
 ROOT = Path(__file__).resolve().parent
 PRIMARY = "ndcg@5_excl_invalid"
 REFERENCE = {
-    "source": "baseline values supplied with the experiment instructions",
+    "source": "archived baseline reference",
     "num_dnn_layers": 2,
     "hidden_layer_size": 512,
     "noise_sigma": 0.5,
@@ -58,7 +58,7 @@ def baseline_reference(path: Path | None):
     if path is None:
         return reference, None
     if not path.is_file():
-        return reference, f"baseline JSON not found: {path}; using supplied reference values"
+        return reference, f"baseline JSON not found: {path}; using archived baseline reference"
     payload = read_json(path)
     matches = []
     for obj in _walk(payload):
@@ -85,7 +85,7 @@ def baseline_reference(path: Path | None):
             reference["source"] = str(path.resolve())
             return reference, None
         return reference, (f"could not identify non-residual L2/H512/sigma0.5 "
-                           f"baseline in {path}; using supplied values")
+                           f"baseline in {path}; using archived baseline reference")
     val, obj = max(matches, key=lambda pair: pair[0])
     reference["validation_ndcg5_excl_invalid"] = val
     test = _get_metric(obj, "test")

@@ -1,55 +1,37 @@
-# DASALC percentile experiments
+# DASALC percentile features — Web30K Fold 1
 
-This standalone PyTorch project compares two feature representations on MSLR-WEB30K Fold 1. The archived baseline is the `noise_sigma=0.5` run `24a1f1126bae` from `search_results.json`. Its metrics and configuration are included in `baseline.json`.
+Compares two 272-feature input representations on MSLR-WEB30K Fold 1 against the archived `noise_sigma=0.5` baseline (`baseline.json`, run `24a1f1126bae`, test NDCG@5 `0.501359` excluding all-zero queries).
 
-## Install and run
+## Feature variants
 
-Use Linux or WSL with Python 3.10 or newer and a CUDA-capable PyTorch installation for the full run. Install in the project directory.
+Each model receives 272 FP32 inputs (internal `log1p` disabled):
 
-```bash
-cd dasalc_percentile
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
-```
+- Columns `0..135`: `clip(sign(x) * log1p(|x|), -30, 30)`
+- Columns `136..271`:
+  - `global`: training-set empirical CDF `count(x_train <= x) / N_train` (upper end of ties; constant columns map `< c -> 0`, `>= c -> 1`).
+  - `query`: within-query ascending average rank `(r - 0.5) / n` computed on raw full queries before truncation or padding.
 
-If using a cluster environment that already provides CUDA-enabled PyTorch, activate it before installing the requirements. Point the launcher at the directory containing `train.txt`, `vali.txt`, and `test.txt`.
+## Usage
 
 ```bash
-export WEB30K_FOLD1=/path/to/MSLR-WEB30K/Fold1
-python run_experiments.py
-```
+cd dasalc-extensions/dasalc_web30k_percentile
+pip install -r requirements.txt
 
-The default path is `../data/web30k/Fold1`, relative to this project. The equivalent explicit command is `python run_experiments.py --data-dir /path/to/MSLR-WEB30K/Fold1`.
-
-```bash
-python run_experiments.py --experiment global
-python run_experiments.py --experiment query
+python run_experiments.py --data-dir ../../data/web30k/Fold1
+python run_experiments.py --experiment global --device cuda:0
+python run_experiments.py --experiment query --device cuda:0
 python analyze_results.py
 ```
 
-A single-experiment invocation trains just that representation. The launcher scores the test split when both validation results exist, using only the checkpoint with higher validation NDCG@5 excluding all-zero queries. An exact tie selects the global run. A completed invocation can be restarted and reuses saved results and test metrics. An interrupted training run that has yet to write its final result restarts from seed 0. If the dataset path or input files change, archive the existing `results/` before running against the new inputs.
+`--data-dir` defaults to `../../data/web30k/Fold1` (or `$WEB30K_FOLD1`). Pass `--parallel` to run `global` on `cuda:0` and `query` on `cuda:1`. Test scoring runs only once on the validation winner (`ndcg@5_excl_invalid`).
 
-The launcher runs sequentially on the first visible CUDA device by default. Pass `--parallel` to train the global variant on `cuda:0` and the query variant on `cuda:1` in separate processes. Feature caches are prepared before training starts. The launcher selects and evaluates the validation winner after both runs finish.
+## Recorded runs
 
-On the cluster, submit from this directory with `qsub dasalc_percentile.pbs`. The job requests two GPUs on one node and uses `.venv` here or in the parent directory. To override the data path when submitting, use `qsub -v WEB30K_FOLD1=/absolute/path/to/Fold1 dasalc_percentile.pbs`.
+Outputs from cluster runs are logged in `logs/`:
 
-For sequential runs, use `--device cuda:1` to select a specific visible GPU or `--device cpu` for local debugging. Each GPU needs enough memory for the original DASALC attention and doubled input width. Leave at least 12 GB of free disk space for the feature cache and scratch space. Training uses two DataLoader workers per run, so container runs should provide sufficient shared memory.
+| Run log | Schedule | Global val@5 | Query val@5 | Winner test NDCG@1 / @5 / @10 (`excl_invalid`) |
+|---|---|---:|---:|---|
+| `logs/dasalc_percentiles_408534.out` | 15k steps | 0.504589 | 0.503613 | Global: `0.503505 / 0.504267 / 0.525510` |
+| `logs/dasalc_percentiles_409081.out` | 20k steps | 0.506448 | 0.505275 | Global: `0.508365 / 0.505921 / 0.527148` |
 
-## Feature definitions
-
-Each model receives 272 FP32 features. The first 136 columns are signed log1p of the raw FP32 inputs, clipped to ±30 as in the original model. The model consumes the already transformed inputs directly.
-
-- **Global:** For column \(j\), the percentile at \(x\) is the number of training documents with raw value \(\le x\), divided by the number of training documents. Ties share the same value at the upper end of the empirical CDF jump. For a constant training column, values below the constant map to 0 and values at or above it map to 1.
-- **Query:** For each feature and query, use ascending average ranks and compute `(rank - 0.5) / n` over all \(n\) candidate documents. Constant columns and singleton queries map to 0.5. Ranking takes place before training truncation and before batch padding.
-
-The cache uses disk-backed arrays. It retains the sorted training columns for the global transform and the completed feature arrays for each experiment. The raw LETOR files stay in place. A temporary dense split is shared by both modes when building their caches in the same invocation. The test features are built only for the winner, after validation selection. Caches are keyed by source path, size, modification time, and transform version.
-
-## Training and reporting
-
-Both runs share the archived hyperparameters, seed, pointwise and listwise branches, latent cross, masked BatchNorm, key masking and loss. Training keeps the first 200 documents of each query in file order and shuffles queries. Validation, test and the fixed 2,000-query training diagnostic score full lists. All-zero queries carry zero loss weight. Metrics report them both as zero and excluded. A training batch with a single real document uses running BatchNorm statistics because its batch variance is undefined.
-
-Checkpointing and early stopping use the baseline rule. An improvement greater than `1e-5` in validation NDCG@5 including all queries saves a checkpoint and resets patience. The baseline's FP32 mode uses FP32 tensors with TF32 enabled for eligible CUDA operations. Reuse the same GPU and PyTorch version for the closest reproducibility.
-
-Each run writes `config.json`, `train.log`, `history.json`, `best.pt`, and `result.json` under `results/global/` or `results/query/`. The validation winner's result includes test NDCG@1, @5 and @10. The comparison in `results/comparison.md` and `results/comparison.json` gives the validation metrics, absolute and relative NDCG@5 changes versus the original DASALC, parameter counts, and training times. Training time excludes feature preparation and the winner's one-time test scoring. The archived baseline time includes its final scoring passes.
+Archived baseline (`baseline.json`): val@5 `0.501338`, test NDCG@1 / @5 / @10 `0.498705 / 0.501359 / 0.523234`.
